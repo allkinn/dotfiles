@@ -1,0 +1,11 @@
+#!/usr/bin/bash
+set -eu
+exec 9>"$XDG_RUNTIME_DIR/rara-launch.lock"
+flock -n 9 || exit 0
+if /usr/bin/qs ipc -c rara call rara toggle >/dev/null 2>&1; then exit 0; fi
+/usr/bin/qs -n -d -c rara 9>&-
+for attempt in {1..40}; do
+    if /usr/bin/qs ipc -c rara call rara toggle >/dev/null 2>&1; then exit 0; fi
+    sleep 0.1
+done
+notify-send "Rara" "Overlay belum siap. Periksa log Quickshell."

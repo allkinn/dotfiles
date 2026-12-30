@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="sun" x1="39" y1="35" x2="87" y2="91" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF5B8"/><stop offset=".45" stop-color="#FFD166"/><stop offset="1" stop-color="#FFAA3B"/></linearGradient>
+    <linearGradient id="orbit" x1="20" y1="18" x2="108" y2="108" gradientUnits="userSpaceOnUse"><stop stop-color="#00E5FF"/><stop offset="1" stop-color="#478BFF"/></linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="48" stroke="url(#orbit)" stroke-opacity=".22" stroke-width="1.5"/>
+  <path d="M64 14 V24 M64 104 V114 M14 64 H24 M104 64 H114" stroke="url(#orbit)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M28.6 28.6 L35.7 35.7 M92.3 92.3 L99.4 99.4 M99.4 28.6 L92.3 35.7 M35.7 92.3 L28.6 99.4" stroke="url(#orbit)" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="64" cy="64" r="23" fill="url(#sun)" fill-opacity=".96"/>
+  <circle cx="64" cy="64" r="28.5" stroke="#FFD166" stroke-opacity=".28" stroke-width="1.5"/>
+  <path d="M50 53 C55 47 64 44 73 49" stroke="#FFFBE0" stroke-width="2" stroke-linecap="round" stroke-opacity=".8"/>
+  <circle cx="64" cy="64" r="3" fill="#FFFBE0" fill-opacity=".85"/>
+</svg>

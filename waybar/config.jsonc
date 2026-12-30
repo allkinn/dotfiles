@@ -1,133 +1,159 @@
 {
-    "height": 10,
-    "spacing": 10,
+    "layer": "top",
+    "position": "top",
+    "height": 30,
     "margin-top": 10,
+    "margin-left": 12,
+    "margin-right": 12,
+    "spacing": 10,
+
     "modules-left": [
-        "custom/logo",
-        "cpu",
-        "temperature",
-        "battery"
+        "custom/arch",
+        "hyprland/workspaces",
+        "hyprland/window"
     ],
     "modules-center": [
-        "clock",
-        "hyprland/workspaces",
-        "shape"
+        "clock"
     ],
     "modules-right": [
+        "idle_inhibitor",
         "pulseaudio",
         "network",
-        "power-profiles-daemon",
-        "backlight"
+        "bluetooth",
+        "backlight",
+        "battery",
+        "custom/power_profile",
+        "custom/sys",
+        "custom/power"
     ],
-    "custom/logo": {
-        "format": "  ",
-        "tooltip": false,
-        "on-click": "rofi -show drun"
+
+    "custom/arch": {
+        "format":" ",
+        "tooltip":false,
+        "on-click": "",
+        "on-click-right": "rofi -show drun"
     },
-    "clock": {
-        "interval": 60,
-        "format": "{:%H:%M}",
-        "tooltip-format": "{:%A, %d %B %Y}"
-    },
+
     "hyprland/workspaces": {
-	    "format": "{name}",
-	    "format-icons": {
-		    "1": "1",
-		    "2": "2",
-            "3": "3",
-            "4": "4",
-            "5": "5",
-            "6": "6",
-            "7": "7",
-            "8": "8",
-            "9": "9",
-            "0": "10",
-            "active": "",
-            "default": ""
-        },
-        "persistent-workspaces": {
-            "eDP-1": [1,2,3,4,5,6,7,8,9]
-        }
-    },
-    "pulseaudio": {
-        "format": "{volume}% {icon}",
-        "format-bluetooth": "{volume}% {icon}",
-        "format-muted": "Muted ",
+        "format": "{id}",
         "format-icons": {
-            "headphone": "",
-            "hands-free": "",
-            "headset": "",
-            "phone": "",
-            "phone-muted": "",
-            "portable": "",
-            "car": "",
-            "default": ["", "", "", "", ""]
+            "dev": "",
+            "firefox": "󰖟",
+            "term": "",
+            "chat": "󰭹",
+            "media": "󰝚",
+            "lab": "󰙨",
+            "doc": "󰈙",
+            "vm": "󰢹",
+            "misc": "󰋗",
+            "sys": "󰒓",
+            "urgent": "",
+            "active": "",
+            "default": ""
         },
-        "scroll-step": 1,
-        "on-click": "pavucontrol",
-        "ignored-sinks": ["Easy Effects Sink"]
+        "persistent-workspaces": {"*": 4},
+        "on-click": "activate",
+        "sort-by-number": true
     },
-    "network": {
-        "interface": "wlp3s0",
-        "format": "{ifname}",
-        "format-wifi": "{essid} {icon}",
-        "format-ethernet": "{ipaddr}/{cidr} 󰊗",
-        "format-disconnected": "", //An empty format will hide the module.
-        "tooltip-format": "{ifname} via {gwaddr} 󰊗",
-        "tooltip-format-wifi": "{essid} {icon}",
-        "tooltip-format-ethernet": "{ifname} ",
-        "tooltip-format-disconnected": "Disconnected",
-	"format-icons": [
-            "󰤯", "󰤟", "󰤢", "󰤥", "󰤨"
-        ],
-        "max-length": 50
+
+    "hyprland/window": {
+        "format": "{}",
+        "max-length": 58,
+        "separate-outputs": true
     },
-    "cpu": {
-        "format": "{usage}% ",
+
+    "clock": {
+        "interval": 1,
+        "format": "  {:%H:%M  •  %a, %d %b}",
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "mode-mon-col": 3,
+            "weeks-pos": "right",
+            "on-scroll": 1,
+            "format": {
+                "months": "<span color='#58a6ff'><b>{}</b></span>",
+                "days": "<span color='#c9d1d9'>{}</span>",
+                "weeks": "<span color='#8b949e'>W{}</span>",
+                "weekdays": "<span color='#1793d1'><b>{}</b></span>",
+                "today": "<span color='#020409' background='#58a6ff'><b>{}</b></span>"
+            }
+        },
+        "on-click": "~/.config/scripts/blackarch-calendar"
+    },
+
+    "idle_inhibitor": {
+        "format": "{icon} ",
+        "format-icons": {"activated": "", "deactivated": ""},
         "tooltip": false
     },
-    "memory": {
-        "format": "{}% "
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟 muted",
+        "format-icons": {"headphone": "", "hands-free": "󰋎", "headset": "󰋎", "phone": "", "portable": "", "car": "", "default": ["", "", ""]},
+        "scroll-step": 5,
+        "on-click": "~/.config/scripts/blackarch-osd volume mute",
+        "on-click-right": "~/.config/scripts/blackarch-audio-menu",
+        "tooltip": true
     },
-    "temperature": {
-        // "thermal-zone": 2,
-        // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
-        "critical-threshold": 80,
-        // "format-critical": "{temperatureC}°C {icon}",
-        "format": "{temperatureC}°C {icon}",
-        "format-icons": ["", "", ""]
+
+    "network": {
+        "format-wifi": "  {essid}",
+        "format-ethernet": "󰈀 wired",
+        "format-linked": "󰈀 linked",
+        "format-disconnected": "󰤮 offline",
+        "tooltip-format": "{ifname}\n{ipaddr}\nSignal: {signalStrength}%",
+        "on-click": "~/.config/scripts/blackarch-network-menu",
+        "on-click-right": "nm-connection-editor"
     },
+
+    "bluetooth": {
+        "format": " {status}",
+        "format-disabled": "󰂲 off",
+        "format-connected": " {num_connections}",
+        "tooltip-format": "{controller_alias}\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "~/.config/scripts/blackarch-bluetooth-menu"
+    },
+
     "backlight": {
-        // "device": "acpi_video1",
-        "format": "{percent}% {icon}",
-        "format-icons": ["", "", "", "", "", "", "", "", ""]
+        "format": "󰃠 {percent}%",
+        "on-scroll-up": "~/.config/scripts/blackarch-osd brightness up",
+        "on-scroll-down": "~/.config/scripts/blackarch-osd brightness down",
+        "on-click": "~/.config/scripts/blackarch-brightness-menu"
     },
+
     "battery": {
-        "states": {
-            // "good": 95,
-            "warning": 30,
-            "critical": 15
-        },
-        "format": "{capacity}% {icon}",
-        "format-charging": "{capacity}% {icon}",
-        "format-plugged": "{capacity}% 󱐋",
-        "format-alt": "{time} {icon}",
-        // "format-good": "", // An empty format will hide the module
-        // "format-full": "",
-        "format-icons": {
-            "charging": ["󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"],
-            "default":  ["󰂃", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
-        }
+        "states": {"warning": 30, "critical": 15},
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-plugged": " {capacity}%",
+        "format-full": "󰁹 100%",
+        "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "tooltip-format": "{timeTo}",
+        "on-click": "~/.config/scripts/blackarch-battery-menu"
     },
-    "power-profiles-daemon": {
-      "format": "{icon}",
-      "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-      "tooltip": true,
-      "format-icons": {
-        "default": "",
-        "performance": "",
-        "balanced": "",
-        "power-saver": ""
-      }
+
+    "custom/power_profile": {
+        "exec": "~/.config/scripts/blackarch-power-profile status",
+        "interval": 5,
+        "return-type": "json",
+        "on-click": "~/.config/scripts/blackarch-power-profile menu",
+        "tooltip": true
+    },
+
+    "custom/sys": {
+        "exec": "~/.config/scripts/blackarch-system",
+        "interval": 3,
+        "return-type": "json",
+        "on-click": "kitty -e btop",
+        "on-click-right": "~/.config/scripts/blackarch-system-menu"
+    },
+
+    "custom/power": {
+        "format": "⏻",
+        "tooltip-format": "Power menu",
+        "on-click": "~/.config/scripts/blackarch-power-menu"
     }
 }

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+source "$HOME/.config/scripts/lib/blackarch-common"
+
+case "${1:-}" in
+  volume)
+    case "${2:-}" in
+      up) wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+ ;;
+      down) wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- ;;
+      mute) wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;;
+    esac
+    vol="$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{printf "%d", $2*100}')"
+    mute="$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q MUTED && echo muted || echo active)"
+    notify "Volume" "$vol% $mute" -h int:value:"$vol" -h string:synchronous:volume
+    ;;
+  brightness)
+    case "${2:-}" in up) brightnessctl set 7%+ >/dev/null;; down) brightnessctl set 7%- >/dev/null;; esac
+    cur="$(brightnessctl g)"; max="$(brightnessctl m)"; pct=$((cur*100/max))
+    notify "Brightness" "$pct%" -h int:value:"$pct" -h string:synchronous:brightness
+    ;;
+esac

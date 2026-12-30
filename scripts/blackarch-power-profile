@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+source "$HOME/.config/scripts/lib/blackarch-common"
+
+if ! cmd_exists powerprofilesctl; then
+  [ "${1:-status}" = status ] && printf '{"text":"󰌪 n/a","tooltip":"power-profiles-daemon not installed","class":"na"}\n' && exit 0
+  notify "Power Profile" "powerprofilesctl belum tersedia"
+  exit 1
+fi
+case "${1:-status}" in
+  status)
+    profile="$(powerprofilesctl get 2>/dev/null || echo unknown)"
+    case "$profile" in performance) icon="󰓅";; balanced) icon="󰾅";; power-saver) icon="󰌪";; *) icon="󰾆";; esac
+    printf '{"text":"%s %s","tooltip":"Power profile: %s","class":"%s"}\n' "$icon" "$profile" "$profile" "$profile"
+    ;;
+  menu)
+    choice="$(printf '󰓅 performance\n󰾅 balanced\n󰌪 power-saver' | rofi_menu -p 'Power Profile' | awk '{print $2}')"
+    [ -n "${choice:-}" ] && powerprofilesctl set "$choice"
+    ;;
+esac

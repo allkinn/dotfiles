@@ -1,0 +1,19 @@
+module Modules
+Bar 1.0 Shared/Bar.qml
+LeftSection 1.0 Left/LeftSection.qml
+ArchButton 1.0 Left/ArchButton.qml
+SearchBar 1.0 Left/SearchBar.qml
+DateWidget 1.0 Left/DateWidget.qml
+CenterSection 1.0 Center/CenterSection.qml
+ActiveWindowPath 1.0 Center/ActiveWindowPath.qml
+Workspaces 1.0 Center/Workspaces.qml
+RightSection 1.0 Right/RightSection.qml
+StatusIcons 1.0 Right/StatusIcons.qml
+ClockWidget 1.0 Right/ClockWidget.qml
+PowerButton 1.0 Right/PowerButton.qml
+MultiPanel 1.0 Shared/MultiPanel.qml
+IdleButton 1.0 Right/IdleButton.qml
+RadioPanel 1.0 Right/RadioPanel.qml
+BatteryPanel 1.0 Right/BatteryPanel.qml
+CyberBox 1.0 Shared/CyberBox.qml
+NightHover 1.0 Shared/NightHover.qml

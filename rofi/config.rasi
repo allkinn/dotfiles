@@ -1,2 +1,11 @@
-
-@theme "/usr/share/rofi/themes/DarkBlue.rasi"
+configuration {
+  modi: "drun,run,window";
+  show-icons: true;
+  kb-cancel: "Escape,Control+g,Control+bracketleft,MouseSecondary,Super+space";
+  display-drun: "";
+  display-run: "PERINTAH";
+  display-window: "JENDELA";
+  font: "JetBrainsMono Nerd Font 12";
+  drun-display-format: "{icon} {name}";
+}
+@theme "~/.config/rofi/themes/launcher.rasi"

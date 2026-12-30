@@ -1,0 +1,15 @@
+provider = "local"
+model = ""
+endpoint = ""
+key_env = "RARA_API_KEY"
+keyring_id = "rara"
+memory_turns = 4
+timeout_seconds = 25
+
+[permissions]
+read_only = true
+safe_apps = []
+safe_actions = []
+schedule = true
+tracking = false
+apps = []

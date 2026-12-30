@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+source "$HOME/.config/scripts/lib/blackarch-common"
+
+choice="$(printf '󰃠 25%%\n󰃠 50%%\n󰃠 75%%\n󰃠 100%%\n󰃠 Custom' | rofi_menu -p 'Brightness')"
+case "$choice" in
+  *25*) brightnessctl set 25% ;;
+  *50*) brightnessctl set 50% ;;
+  *75*) brightnessctl set 75% ;;
+  *100*) brightnessctl set 100% ;;
+  *Custom*) val="$(printf '10\n20\n30\n40\n50\n60\n70\n80\n90\n100' | rofi_menu -p 'Percent')"; [ -n "$val" ] && brightnessctl set "$val%" ;;
+esac

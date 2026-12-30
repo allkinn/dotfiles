@@ -1,0 +1,15 @@
+@import url("file:///etc/wlogout/style.css");
+* { font-family: "Noto Sans"; font-size: 14px; }
+window { background-color: #0B1020E6; }
+button {
+    margin: 10px;
+    border-radius: 12px;
+    background-color: #151C30;
+    border: 1px solid #303B57;
+    background-size: 18%;
+    color: #E4E9F5;
+}
+button:focus, button:active, button:hover {
+    background-color: #1E2740;
+    border-color: #B3A1E8;
+}

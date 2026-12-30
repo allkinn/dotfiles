@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+ <defs>
+  <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#142235"/><stop offset="1" stop-color="#07111e"/></linearGradient>
+  <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#FFAD24"/></linearGradient>
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <path d="M31 9H84L119 44V84L84 119H31L9 97V31Z" fill="url(#plate)" stroke="#FFB83D" stroke-width="2.2"/>
+ <path d="M31 17H80L111 48V81L80 111H34L17 94V34Z" fill="none" stroke="#714C1B" stroke-width="1"/>
+ <path d="M18 40V31H27M101 18H83M110 88V80M29 110H43" fill="none" stroke="#FFE08A" stroke-width="2"/>
+ <g filter="url(#glow)" stroke="url(#amber)" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="42" y="30" width="44" height="65" rx="7" fill="#0A1624" fill-opacity=".75" stroke-width="5"/>
+  <path d="M54 22H74V30H54Z" fill="#FFB83D" stroke-width="2"/>
+  <rect x="49" y="77" width="30" height="10" rx="2" fill="#FFB83D" stroke="none"/>
+  <path d="M49 68H79" stroke="#6B4D1C" stroke-width="2"/>
+ </g>
+ <path d="M94 47l7-7M94 55l11-11M92 63l14-14" stroke="#FFDA7C" stroke-width="1.2" opacity=".75"/>
+ <circle cx="25" cy="80" r="2.5" fill="#FFB83D"/><circle cx="102" cy="99" r="2" fill="#FFB83D" opacity=".8"/>
+</svg>

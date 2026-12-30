@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.bak
+*.sqlite*
+*.db
+*.log
+.env
+rara/config.toml
+cyber-themes/apply.lock
+cyber-themes/previous-wallpaper
+quickshell/dashboard/scripts/recorder
+home/.local/share/resolusi27/
+home/.local/share/codex-voice/
+home/.local/share/alarm-ku/daemon.lock

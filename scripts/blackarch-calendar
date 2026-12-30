@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+source "$HOME/.config/scripts/lib/blackarch-common"
+
+(cal -3 2>/dev/null || date) | rofi_wide -p 'Calendar' >/dev/null

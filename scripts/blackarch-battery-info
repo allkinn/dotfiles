@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+source "$HOME/.config/scripts/lib/blackarch-common"
+
+for b in /sys/class/power_supply/BAT*; do
+  [ -d "$b" ] || continue
+  cap="$(cat "$b/capacity" 2>/dev/null || echo n/a)"
+  stat="$(cat "$b/status" 2>/dev/null || echo n/a)"
+  echo "󰁹 Battery     : $cap% ($stat)"
+  exit 0
+done
+echo "󰁹 Battery     : n/a"

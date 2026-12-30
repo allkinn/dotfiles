@@ -1,0 +1,12 @@
+@import "base.rasi"
+
+window { width: 920px; }
+
+listview {
+    columns: 1;
+    lines: 12;
+}
+
+entry { placeholder: "Cari…"; }
+
+@import "active.rasi"

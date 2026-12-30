@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+source "$HOME/.config/scripts/lib/blackarch-common"
+
+info="$(~/.config/scripts/blackarch-battery-info)"
+choice="$(printf '%s\n󰁹 battery mode\n󰾅 balanced mode\n󰓅 performance mode' "$info" | rofi_menu -p 'Battery')"
+case "$choice" in
+  *battery*) ~/.config/scripts/blackarch-mode set battery ;;
+  *balanced*) powerprofilesctl set balanced 2>/dev/null || true ;;
+  *performance*) powerprofilesctl set performance 2>/dev/null || true ;;
+esac

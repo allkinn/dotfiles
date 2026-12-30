@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -eu
+action=open
+if [[ ${1:-} == --toggle ]]; then action=toggle; fi
+if ! /usr/bin/qs ipc -c tracker call tracker "$action" >/dev/null 2>&1; then
+    exec /usr/bin/qs -n -d -c tracker
+fi
