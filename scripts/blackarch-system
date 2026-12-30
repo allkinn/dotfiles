@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+source "$HOME/.config/scripts/lib/blackarch-common"
+
+read cpu user nice system idle iowait irq softirq steal guest guest_nice < /proc/stat
+total=$((user+nice+system+idle+iowait+irq+softirq+steal))
+state_file="$BA_STATE/cpu_prev"
+if [ -f "$state_file" ]; then
+  read p_total p_idle < "$state_file"
+  dt=$((total-p_total)); di=$((idle-p_idle)); cpu_pct=$(( (100*(dt-di))/(dt>0?dt:1) ))
+else cpu_pct=0; fi
+echo "$total $idle" > "$state_file"
+mem_pct="$(free | awk '/Mem:/ {printf "%.0f", $3/$2*100}')"
+temp=""
+if cmd_exists sensors; then temp="$(sensors 2>/dev/null | awk '/Package id 0|Tctl|CPU/ {print $4; exit}' | tr -d '+')"; fi
+text=" ${cpu_pct}%   ${mem_pct}%"; [ -n "$temp" ] && text="$text   $temp"
+printf '{"text":"%s","tooltip":"CPU %s%% | RAM %s%% | click: btop | right: menu"}\n' "$text" "$cpu_pct" "$mem_pct"

@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+
+INHIBIT_PID=""
+
+has_playing_media() {
+    playerctl -a status 2>/dev/null | grep -q "Playing"
+}
+
+start_inhibit() {
+    if [ -z "$INHIBIT_PID" ] || ! kill -0 "$INHIBIT_PID" 2>/dev/null; then
+        systemd-inhibit \
+            --what=idle \
+            --who="media-idle-inhibit" \
+            --why="Media is playing" \
+            --mode=block \
+            sleep infinity &
+        INHIBIT_PID=$!
+    fi
+}
+
+stop_inhibit() {
+    if [ -n "$INHIBIT_PID" ] && kill -0 "$INHIBIT_PID" 2>/dev/null; then
+        kill "$INHIBIT_PID"
+        wait "$INHIBIT_PID" 2>/dev/null
+    fi
+    INHIBIT_PID=""
+}
+
+trap 'stop_inhibit; exit 0' INT TERM EXIT
+
+while true; do
+    if has_playing_media; then
+        start_inhibit
+    else
+        stop_inhibit
+    fi
+
+    sleep 3
+done

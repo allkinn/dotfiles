@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+if command -v kitty >/dev/null 2>&1; then
+    kitty --class cava-popup -e cava &
+elif command -v foot >/dev/null 2>&1; then
+    foot -a cava-popup cava &
+elif command -v alacritty >/dev/null 2>&1; then
+    alacritty --class cava-popup -e cava &
+else
+    notify-send "CAVA" "No supported terminal found: kitty, foot, or alacritty"
+fi

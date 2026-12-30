@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+source "$HOME/.config/scripts/lib/blackarch-common"
+
+check=(hyprland hyprpaper hyprlock hypridle waybar rofi kitty mako wlogout grim slurp swappy wl-copy cliphist wpctl nmcli bluetoothctl brightnessctl playerctl fastfetch jq btop notify-send)
+missing=()
+report="BLACK ARCH DOCTOR\n\n"
+for c in "${check[@]}"; do
+  if command -v "$c" >/dev/null 2>&1; then report+="[OK]      $c\n"; else report+="[MISSING] $c\n"; missing+=("$c"); fi
+done
+report+="\nHyprland:\n$(hyprctl version 2>/dev/null | head -n4 || echo 'not running')\n"
+report+="\nMissing count: ${#missing[@]}\n"
+if [ "${1:-}" = terminal ]; then
+  tmp="$(mktemp)"; printf '%b' "$report" > "$tmp"; kitty -e bash -lc "cat '$tmp'; echo; read -rp 'press enter'"; rm -f "$tmp"
+else
+  printf '%b' "$report" | rofi_wide -p 'Doctor' >/dev/null
+fi

@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+source "$HOME/.config/scripts/lib/blackarch-common"
+
+if ! cmd_exists nmcli; then notify "Network" "NetworkManager/nmcli belum ada"; exit 1; fi
+status="$(nmcli -t -f WIFI g | head -n1 || true)"
+toggle="󰖪 Wi-Fi off"; [ "$status" = "disabled" ] && toggle="󰖩 Wi-Fi on"
+choice="$({
+  echo "$toggle"
+  echo "󰈀 Connection editor"
+  echo "󰤨 Rescan Wi-Fi"
+  nmcli -t -f SSID,SIGNAL,SECURITY dev wifi list --rescan yes 2>/dev/null | awk -F: 'NF && $1!=""{printf "  %-32s %3s%%  %s\n",$1,$2,$3}'
+} | rofi_menu -p 'Network')"
+case "$choice" in
+  *"Wi-Fi off"*) nmcli radio wifi off ;;
+  *"Wi-Fi on"*) nmcli radio wifi on ;;
+  *"Connection editor"*) nm-connection-editor ;;
+  *"Rescan"*) ~/.config/scripts/blackarch-network-menu ;;
+  " "*)
+    ssid="$(echo "$choice" | sed 's/^  //' | awk '{$1=$1;print}' | sed 's/  [0-9]\+%.*$//')"
+    if nmcli con show "$ssid" >/dev/null 2>&1; then
+      nmcli con up "$ssid" || notify "Network" "Gagal connect $ssid"
+    else
+      pass="$(rofi -dmenu -password -p "Password for $ssid" -theme "$ROFI_MENU" || true)"
+      nmcli dev wifi connect "$ssid" password "$pass" || notify "Network" "Gagal connect $ssid"
+    fi
+    ;;
+esac

@@ -1,0 +1,29 @@
+add_newline = true
+format = """[╭─](#6577a3)[](#8baaff)[  $username](bg:#8baaff fg:#0b1020)[](fg:#8baaff bg:#1e2740)$directory[](#1e2740)$git_branch$git_status$cmd_duration
+[╰─](#6577a3)$character"""
+[username]
+show_always = true
+format = '[$user ]($style)'
+style_user = 'bold fg:#0b1020 bg:#8baaff'
+[directory]
+style = 'bold fg:#e4e9f5 bg:#1e2740'
+format = '[  $path ]($style)'
+truncation_length = 3
+truncate_to_repo = false
+[git_branch]
+format = ' [ $branch]($style)'
+style = '#b3a1e8'
+[git_status]
+modified = "!$count"
+untracked = "?$count"
+staged = "+$count"
+deleted = "-$count"
+renamed = "»$count"
+format = ' [($all_status$ahead_behind)]($style)'
+style = '#ebc58a'
+[cmd_duration]
+min_time = 500
+format = ' [· $duration](#9ca8c4)'
+[character]
+success_symbol = '[❯](bold #87c9b0)'
+error_symbol = '[❯](bold #e8a0bf)'

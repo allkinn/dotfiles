@@ -1,0 +1,42 @@
+* {
+    bg: #0B1020F0;
+    panel: #151C30;
+    card: #1E2740;
+    edge: #303B57;
+    cyan: #8BAAFF;
+    glow: #B3A1E8;
+    text: #E4E9F5;
+    secondary: #9CA8C4;
+    font: "Noto Sans 12";
+}
+window {
+    background-image: linear-gradient(to bottom, #151C30F5, #0B1020F0);
+    border: 1px;
+    border-color: @edge;
+    border-radius: 12px;
+}
+mainbox {
+    padding: 18px 22px;
+}
+inputbar {
+    padding: 10px 15px;
+    background-color: @panel;
+    border-radius: 12px;
+}
+prompt {
+    text-color: @cyan;
+    font: "JetBrainsMono Nerd Font 14";
+}
+num-filtered-rows { font: "JetBrainsMono Nerd Font 11"; }
+element {
+    background-color: @card;
+    border-color: @edge;
+    border-radius: 10px;
+}
+element selected {
+    background-color: #393D61;
+    border-color: @glow;
+    text-color: @text;
+}
+element-text { font: "Noto Sans 11"; }
+message { border-radius: 12px; }

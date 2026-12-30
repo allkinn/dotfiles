@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Rebuild a video-only local wf-recorder against the installed FFmpeg 9.
+# Uses Arch's installed wf-recorder-git debug sources, not system binaries.
+set -eu
+base=/usr/src/debug/wf-recorder-git/wf-recorder
+dest=$(dirname "$(realpath "$0")")
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+cd "$work"
+cp -r "$base/src" .
+chmod -R u+w src
+cat > config.h <<'CONFIG'
+#define WFRECORDER_VERSION "local-dashboard"
+#define DEFAULT_CODEC "libx264"
+#define DEFAULT_PIX_FMT "yuv420p"
+#define DEFAULT_CONTAINER_FORMAT "mkv"
+#define DEFAULT_AUDIO_CODEC "aac"
+#define DEFAULT_AUDIO_BACKEND "pulse"
+#define DEFAULT_AUDIO_SAMPLE_RATE 48000
+#define HAVE_LIBAVDEVICE 1
+CONFIG
+patch src/frame-writer.cpp <<'PATCH'
+--- /usr/src/debug/wf-recorder-git/wf-recorder/src/frame-writer.cpp	2026-05-05 02:47:16.000000000 +0800
++++ ../build/src/frame-writer.cpp	2026-12-26 16:43:59.474891634 +0800
+@@ -192,21 +192,24 @@
+     auto in_fmt = get_input_format();
+ 
+     /* For codecs such as rawvideo no supported formats are listed */
+-    if (!codec->pix_fmts)
++    const void *formats = nullptr;
++    avcodec_get_supported_config(nullptr, codec, AV_CODEC_CONFIG_PIX_FORMAT, 0, &formats, nullptr);
++    const auto *fmts = static_cast<const AVPixelFormat *>(formats);
++    if (!fmts)
+         return in_fmt;
+ 
+     /* If the codec supports getting the appropriate RGB format
+      * directly, we want to use it since we don't have to convert data */
+-    if (is_fmt_supported(in_fmt, codec->pix_fmts))
++    if (is_fmt_supported(in_fmt, fmts))
+         return in_fmt;
+ 
+     /* Choose the format supported by the codec which best approximates the
+      * input fmt. */
+     AVPixelFormat best_format = AV_PIX_FMT_NONE;
+-    for (int i = 0; codec->pix_fmts[i] != AV_PIX_FMT_NONE; i++) {
++    for (int i = 0; fmts[i] != AV_PIX_FMT_NONE; i++) {
+         int loss = 0;
+         best_format = av_find_best_pix_fmt_of_2(best_format,
+-            codec->pix_fmts[i], in_fmt, false, &loss);
++            fmts[i], in_fmt, false, &loss);
+     }
+     return best_format;
+ }
+PATCH
+root=/usr/src/debug/wf-recorder-git/wf-recorder/build
+cc -c src/averr.c "$root"/proto/libwl_protos.a.p/*.c
+g++ -O2 -std=c++20 -I. -I"$root/wf-recorder.p" src/main.cpp src/frame-writer.cpp src/audio.cpp *.o -o recorder $(pkg-config --cflags --libs wayland-client libavcodec libavformat libavutil libavfilter libswscale libswresample libavdevice libdrm gbm) -pthread
+./recorder --version
+strip recorder
+install -m755 recorder "$dest/recorder"

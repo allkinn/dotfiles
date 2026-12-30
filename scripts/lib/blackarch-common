@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+BA_STATE="$HOME/.config/blackarch/state"
+ROFI_MENU="$HOME/.config/rofi/themes/menu.rasi"
+ROFI_WIDE="$HOME/.config/rofi/themes/wide.rasi"
+mkdir -p "$BA_STATE"
+
+notify() {
+  if command -v notify-send >/dev/null 2>&1; then notify-send "$@"; fi
+}
+
+rofi_menu() {
+  rofi -dmenu -i -theme "$ROFI_MENU" "$@"
+}
+
+rofi_wide() {
+  rofi -dmenu -i -theme "$ROFI_WIDE" "$@"
+}
+
+cmd_exists() { command -v "$1" >/dev/null 2>&1; }
+
+json_escape() {
+  python -c 'import json,sys; print(json.dumps(sys.stdin.read())[1:-1])'
+}
+
+state_get() {
+  local name="$1" default="${2:-}"
+  [ -f "$BA_STATE/$name" ] && cat "$BA_STATE/$name" || printf '%s' "$default"
+}
+
+state_set() {
+  local name="$1" value="$2"
+  printf '%s' "$value" > "$BA_STATE/$name"
+}

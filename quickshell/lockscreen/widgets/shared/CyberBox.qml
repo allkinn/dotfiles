@@ -1,0 +1,94 @@
+import QtQuick
+import QtQuick.Shapes
+
+import "../../core"
+
+Item {
+    id: root
+
+    // Properti yang bisa di-override dari luar
+    property int cutSize: Theme.cutSize          // potongan kiri-atas & kanan-bawah
+    property int minorCut: 0                      // potongan kanan-atas & kiri-bawah (0 = siku)
+    property int borderWidth: Theme.borderWidth
+    property int accentLen: 24                    // panjang aksen terang di sudut yang dipotong
+    property int contentMargin: cutSize + 4
+    property color borderColor: Qt.rgba(Theme.cyan.r, Theme.cyan.g, Theme.cyan.b, 0.7)
+    property color accentColor: Theme.cyan
+    property color bgColor: Theme.bgPanel
+
+    // Default property alias agar komponen ini bisa diisi children langsung
+    default property alias content: container.data
+
+    Rectangle {
+        visible: Theme.glass
+        anchors.fill: parent
+        radius: Math.min(height / 2, Theme.animeNight ? Theme.cardRadius : 22)
+        border.color: Theme.glassBorder
+        border.width: root.borderWidth
+        gradient: Gradient {
+            GradientStop { position: 0; color: Theme.animeNight ? root.bgColor : Qt.tint(root.bgColor, "#18ffffff") }
+            GradientStop { position: 1; color: root.bgColor }
+        }
+    }
+
+    Shape {
+        id: hudShape
+        visible: !Theme.glass
+        anchors.fill: parent
+        layer.enabled: true
+        layer.samples: 4
+
+        // Badan panel
+        ShapePath {
+            strokeWidth: root.borderWidth
+            strokeColor: root.borderColor
+            fillColor: root.bgColor
+            joinStyle: ShapePath.MiterJoin
+
+            startX: root.cutSize; startY: 0
+            PathLine { x: root.width - root.minorCut; y: 0 }                       // atas
+            PathLine { x: root.width; y: root.minorCut }                           // kanan-atas
+            PathLine { x: root.width; y: root.height - root.cutSize }              // kanan
+            PathLine { x: root.width - root.cutSize; y: root.height }              // kanan-bawah (potong)
+            PathLine { x: root.minorCut; y: root.height }                          // bawah
+            PathLine { x: 0; y: root.height - root.minorCut }                      // kiri-bawah
+            PathLine { x: 0; y: root.cutSize }                                     // kiri
+            PathLine { x: root.cutSize; y: 0 }                                     // kiri-atas (potong)
+        }
+
+        // Aksen terang di sudut kiri-atas
+        ShapePath {
+            strokeWidth: 2
+            strokeColor: root.accentColor
+            fillColor: "transparent"
+            capStyle: ShapePath.FlatCap
+            joinStyle: ShapePath.MiterJoin
+
+            startX: 1; startY: root.cutSize + root.accentLen
+            PathLine { x: 1; y: root.cutSize }
+            PathLine { x: root.cutSize; y: 1 }
+            PathLine { x: root.cutSize + root.accentLen; y: 1 }
+        }
+
+        // Aksen terang di sudut kanan-bawah
+        ShapePath {
+            strokeWidth: 2
+            strokeColor: root.accentColor
+            fillColor: "transparent"
+            capStyle: ShapePath.FlatCap
+            joinStyle: ShapePath.MiterJoin
+
+            startX: root.width - 1; startY: root.height - root.cutSize - root.accentLen
+            PathLine { x: root.width - 1; y: root.height - root.cutSize }
+            PathLine { x: root.width - root.cutSize; y: root.height - 1 }
+            PathLine { x: root.width - root.cutSize - root.accentLen; y: root.height - 1 }
+        }
+    }
+
+    // Container internal untuk menampung konten
+    Item {
+        id: container
+        anchors.fill: parent
+        anchors.margins: root.contentMargin
+    }
+}

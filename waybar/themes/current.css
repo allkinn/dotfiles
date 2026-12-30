@@ -1,0 +1,23 @@
+@define-color bar_bg rgba(2, 4, 9, 0.62);
+@define-color fg #c9d1d9;
+@define-color muted #8b949e;
+@define-color accent #58a6ff;
+@define-color border rgba(88,166,255,0.25);
+@define-color module_bg rgba(13,17,23,0.64);
+@define-color soft_bg rgba(13,17,23,0.38);
+
+@define-color active_1 #58a6ff;
+@define-color active_2 #1793d1;
+@define-color active_text #020409;
+
+@define-color hover rgba(88,166,255,0.18);
+@define-color glow rgba(88,166,255,0.28);
+
+
+@define-color clock_1 rgba(23, 147, 209, 0.20);
+@define-color clock_2 rgba(13, 17, 23, 0.56);
+
+@define-color tooltip_bg rgba(2,4,9,0.96);
+@define-color red #f85149;
+@define-color yellow #d29922;
+@define-color green #3fb950;

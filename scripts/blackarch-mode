@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+source "$HOME/.config/scripts/lib/blackarch-common"
+
+mode_set() {
+  local mode="$1"
+  state_set mode "$mode"
+  cp -f "$HOME/.config/hypr/profiles/$mode.conf" "$HOME/.config/hypr/current-profile.conf" 2>/dev/null || true
+  hyprctl reload >/dev/null 2>&1 || true
+  case "$mode" in
+    normal)
+      command -v powerprofilesctl >/dev/null && powerprofilesctl set balanced || true
+      makoctl mode -r do-not-disturb 2>/dev/null || true
+      ;;
+    focus)
+      command -v powerprofilesctl >/dev/null && powerprofilesctl set balanced || true
+      makoctl mode -a do-not-disturb 2>/dev/null || true
+      ;;
+    gaming)
+      command -v powerprofilesctl >/dev/null && powerprofilesctl set performance || true
+      makoctl mode -r do-not-disturb 2>/dev/null || true
+      hyprctl keyword decoration:blur:enabled false >/dev/null 2>&1 || true
+      hyprctl keyword animations:enabled false >/dev/null 2>&1 || true
+      ;;
+    battery)
+      command -v powerprofilesctl >/dev/null && powerprofilesctl set power-saver || true
+      brightnessctl set 35% >/dev/null 2>&1 || true
+      makoctl mode -a do-not-disturb 2>/dev/null || true
+      ;;
+  esac
+  notify "Black Arch Mode" "$mode mode aktif"
+  pkill -RTMIN+8 waybar 2>/dev/null || true
+}
+
+case "${1:-}" in
+  status)
+    m="$(state_get mode normal)"
+    case "$m" in
+      normal) icon="󰒓"; cls="normal";;
+      focus) icon="󰈙"; cls="focus";;
+      gaming) icon="󰊴"; cls="gaming";;
+      battery) icon="󰁹"; cls="battery";;
+      *) icon="󰒓"; cls="normal";;
+    esac
+    printf '{"text":"%s %s","tooltip":"Mode: %s\\nClick to switch","class":"%s"}\n' "$icon" "$m" "$m" "$cls"
+    ;;
+  menu)
+    choice="$(printf '󰒓 normal\n󰈙 focus\n󰊴 gaming\n󰁹 battery' | rofi_menu -p 'Mode')"
+    [ -z "$choice" ] && exit 0
+    mode_set "$(awk '{print $2}' <<< "$choice")"
+    ;;
+  set)
+    mode_set "${2:-normal}"
+    ;;
+  *) mode_set "${1:-normal}" ;;
+esac

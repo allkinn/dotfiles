@@ -1,0 +1,40 @@
+* {
+    bg: #101827b8;
+    panel: #1b29409c;
+    card: #30415f66;
+    edge: #e5f4ff44;
+    cyan: #b8dfff;
+    glow: #e5f4ff;
+    text: #f4f7ff;
+    secondary: #c6d3e8;
+}
+
+window {
+    background-color: transparent;
+    background-image: linear-gradient(to bottom, #30415fa8, #1018279e);
+    border: 1px;
+    border-color: #e5f4ff66;
+    border-radius: 22px;
+}
+
+mainbox {
+    padding: 18px 22px;
+}
+
+inputbar {
+    padding: 10px 15px;
+    border-radius: 15px;
+    background-color: @panel;
+}
+
+element {
+    border-radius: 13px;
+    border-color: #e5f4ff33;
+    background-color: @card;
+}
+element selected {
+    background-color: #c7baff4d;
+    border-color: #d8ceffb3;
+    text-color: @text;
+}
+message { border-radius: 12px; }

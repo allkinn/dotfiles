@@ -1,0 +1,4 @@
+module core
+singleton Theme 1.0 Theme.qml
+singleton Idle 1.0 Idle.qml
+singleton Battery 1.0 Battery.qml

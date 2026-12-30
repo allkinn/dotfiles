@@ -1,93 +1,123 @@
-@import "colors.css";
+@import "themes/current.css";
 
 * {
-    all: unset;
-    font-family: "Rubik", "JetBrainsMono Nerd Font Propo", "Noto Sans CJK JP", "Noto Sans CJK KR";
-    font-size: 12px;
+  border: none;
+  border-radius: 0;
+  font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free", "Noto Sans CJK JP", monospace;
+  font-size: 13px;
+  min-height: 0;
 }
 
-tooltip {
-    background-color: @bg1;
-    color: @fg;
-    margin: 10px;
-    border-radius: 8px;
+window#waybar {
+  background: @bar_bg;
+  color: @fg;
+  border: 1px solid @border;
+  border-radius: 20px;
 }
 
-#clock {
-    background-color: @bg1;
-    color: @fg;
-    padding: 2px 12px;
-    border-radius: 99px;
-    font-weight: 900;
+window#waybar.hidden { opacity: 0.2; }
+
+#custom-arch {
+  color: @accent;
+  font-size: 23px;
+  padding: 0 15px 0 17px;
+  margin: 5px 0 5px 6px;
+  border-radius: 16px;
+  background: @module_bg;
+  box-shadow: inset 0 -1px rgba(255,255,255,0.04);
 }
 
 #workspaces {
-    background-color: @bg1;
-    padding: 2px 12px;
-    border-radius: 99px;
+  margin: 5px 0;
+  padding: 0 5px;
+  border-radius: 16px;
+  background: @module_bg;
 }
 
 #workspaces button {
-    background-color: @bg3;
-    color: @fg;
-    padding: 2px 8px;
-    border-radius: 99px;
-    margin: 2px 2px;
-    transition: all 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-#workspaces button.empty {
-    color: @grey0;
-    padding: 2px 8px;
-    min-width: 0.3rem;
-    transition: all 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  color: @muted;
+  padding: 0 9px;
+  margin: 3px 2px;
+  border-radius: 13px;
+  transition: all 180ms ease;
 }
 
 #workspaces button.active {
-    background-color: @grey1;
-    color: @bg1;
-    min-width: 1.5rem;
-    font-weight: 500;
-    transition: all 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  color: @active_text;
+  background: linear-gradient(135deg, @active_1, @active_2);
+  box-shadow: 0 0 12px @glow;
 }
 
-#workspaces button:hover {
-    background-color: @grey1;
-    color: @bg1;
-    transition: all 200ms ease;
+#workspaces button.urgent { color: #020409; background: @red; }
+#workspaces button:hover { color: @fg; background: @hover; }
+
+#window {
+  color: @muted;
+  margin: 5px 0 5px 8px;
+  padding: 0 12px;
+  border-radius: 16px;
+  background: @soft_bg;
 }
 
-#custom-logo,
+#clock {
+  color: @fg;
+  font-weight: 800;
+  margin: 5px 0;
+  padding: 0 17px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, @clock_1, @clock_2);
+  border: 1px solid @border;
+}
+
+#tray,
+#custom-mode,
+#custom-recorder,
+#idle_inhibitor,
+#pulseaudio,
 #network,
+#bluetooth,
 #backlight,
 #battery,
-#temperature,
-#cpu,
-#pulseaudio {
-    background-color: @bg1;
-    color: @fg;
-    padding: 2px 12px;
-    border-radius: 99px;
+#custom-power_profile,
+#custom-sys,
+#custom-power {
+  margin: 5px 0;
+  padding: 0 11px;
+  border-radius: 16px;
+  background: @module_bg;
+  color: @fg;
 }
 
-#network {
-    color: @blue;
+#custom-mode.focus { color: @green; }
+#custom-mode.gaming { color: @red; }
+#custom-mode.battery { color: @yellow; }
+#custom-recorder.recording { color: @red; background: rgba(248, 81, 73, 0.16); }
+
+#pulseaudio:hover,
+#network:hover,
+#bluetooth:hover,
+#backlight:hover,
+#battery:hover,
+#custom-mode:hover,
+#custom-recorder:hover,
+#custom-power_profile:hover,
+#custom-sys:hover,
+#custom-power:hover,
+#idle_inhibitor:hover {
+  background: @hover;
+  color: @fg;
 }
 
-#backlight {
-    margin-right: 15px;
+#network.disconnected,
+#battery.warning:not(.charging) { color: @yellow; }
+#battery.critical:not(.charging) { color: @red; background: rgba(248, 81, 73, 0.18); }
+#custom-power { color: @red; margin-right: 6px; font-size: 16px; }
+
+tooltip {
+  background: @tooltip_bg;
+  color: @fg;
+  border: 1px solid @border;
+  border-radius: 15px;
 }
 
-#battery {
-    color: @green;
-    font-weight: 900;
-}
-
-#temperature {
-    color: @red;
-}
-
-#custom-logo {
-    color: @blue;
-    margin-left: 15px;
-}
+tooltip label { color: @fg; }

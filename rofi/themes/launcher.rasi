@@ -1,0 +1,30 @@
+@import "base.rasi"
+
+window {
+    width: 900px;
+    height: 382px;
+    border: 0;
+    background-color: transparent;
+    background-image: url("/home/allkinn/.config/rofi/themes/cyberbox.png", width);
+}
+
+prompt {
+    font: "JetBrainsMono Nerd Font 14";
+}
+
+listview {
+    columns: 3;
+    fixed-height: true;
+    lines: 5;
+}
+
+element {
+    padding: 10px;
+    spacing: 8px;
+}
+
+element-text {
+    font: "JetBrainsMono Nerd Font 11";
+}
+
+@import "active.rasi"

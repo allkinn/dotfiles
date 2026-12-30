@@ -1,0 +1,9 @@
+new_tab MAIN
+launch --cwd=~
+focus
+
+new_tab HYPR
+launch --cwd=~/.config/hypr
+
+new_tab QUICKSHELL
+launch --cwd=~/.config/quickshell

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+source "$HOME/.config/scripts/lib/blackarch-common"
+
+if ! cmd_exists bluetoothctl; then notify "Bluetooth" "bluez/bluetoothctl belum ada"; exit 1; fi
+powered="$(bluetoothctl show 2>/dev/null | awk '/Powered/ {print $2}' || echo no)"
+toggle=" Bluetooth off"; [ "$powered" = "no" ] && toggle="󰂯 Bluetooth on"
+choice="$({ echo "$toggle"; echo "󰂱 Open manager"; echo "󰐥 Scan devices"; bluetoothctl devices | sed 's/^Device / /'; } | rofi_menu -p 'Bluetooth')"
+case "$choice" in
+  *"Bluetooth off"*) bluetoothctl power off ;;
+  *"Bluetooth on"*) bluetoothctl power on ;;
+  *"Open manager"*) blueman-manager ;;
+  *"Scan"*) bluetoothctl scan on & sleep 4; pkill -f "bluetoothctl scan on" || true; ~/.config/scripts/blackarch-bluetooth-menu ;;
+  " "*) mac="$(echo "$choice" | awk '{print $2}')"; bluetoothctl connect "$mac" || blueman-manager ;;
+esac

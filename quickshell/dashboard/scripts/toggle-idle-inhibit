@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+PIDFILE="/tmp/manual-idle-inhibit.pid"
+
+if [ -f "$PIDFILE" ]; then
+    PID="$(cat "$PIDFILE")"
+
+    if kill -0 "$PID" 2>/dev/null; then
+        kill "$PID"
+        rm -f "$PIDFILE"
+        exit 0
+    fi
+
+    rm -f "$PIDFILE"
+fi
+
+systemd-inhibit \
+    --what=idle \
+    --who="manual-idle-inhibit" \
+    --why="Manual dashboard idle inhibit" \
+    --mode=block \
+    sleep infinity &
+
+echo $! > "$PIDFILE"

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+source "$HOME/.config/scripts/lib/blackarch-common"
+
+choice="$(printf '󰨇 btop\n󰍛 fastfetch\n󰒓 systemctl failed\n󰌢 journal errors\n󰋊 doctor' | rofi_menu -p 'System')"
+case "$choice" in
+  *btop*) kitty -e btop ;;
+  *fastfetch*) kitty -e bash -lc 'fastfetch; read -rp "press enter"' ;;
+  *failed*) kitty -e bash -lc 'systemctl --failed; read -rp "press enter"' ;;
+  *journal*) kitty -e bash -lc 'journalctl -p 3 -xb --no-pager | tail -200; read -rp "press enter"' ;;
+  *doctor*) ~/.config/scripts/blackarch-doctor terminal ;;
+esac

@@ -1,0 +1,145 @@
+# Dunst — CyberBox untuk Hyprland
+# Ikon bawaan aplikasi dipakai jika tersedia, kecuali untuk panel CyberBox.
+
+[global]
+    monitor = 0
+    follow = none
+    origin = top-right
+    # Sejajar dengan gaps_out Hyprland di bawah bar.
+    offset = (10, 0)
+
+    width = 370
+    height = (0, 260)
+    notification_limit = 5
+    indicate_hidden = yes
+    gap_size = 8
+
+    corner_radius = 12
+    corners = all
+    frame_width = 1
+    frame_color = "#8BAAFF"
+    separator_height = 1
+    separator_color = "#303B57"
+    padding = 12
+    horizontal_padding = 14
+    text_icon_padding = 12
+
+    font = "Noto Sans 11"
+    line_height = 3
+    markup = full
+    format = "<span foreground='#9CA8C4' size='small'>%a</span>\n<b><span size='large'>%s</span></b>\n<span foreground='#E4E9F5'>%b</span>"
+    alignment = left
+    vertical_alignment = center
+    show_age_threshold = -1
+    ellipsize = end
+    ignore_newline = no
+    word_wrap = yes
+
+    icon_position = left
+    min_icon_size = 40
+    max_icon_size = 40
+    icon_corner_radius = 7
+    icon_corners = all
+    enable_recursive_icon_lookup = true
+    icon_theme = "Adwaita"
+
+    progress_bar = true
+    progress_bar_height = 4
+    progress_bar_frame_width = 1
+    progress_bar_min_width = 120
+    progress_bar_max_width = 320
+    progress_bar_corner_radius = 2
+    progress_bar_corners = all
+    highlight = "#B3A1E8"
+
+    sort = update
+    stack_duplicates = yes
+    hide_duplicate_count = yes
+    show_indicators = yes
+    sticky_history = yes
+    history_length = 50
+    ignore_dbusclose = false
+    dmenu = /usr/bin/rofi -dmenu -no-custom -no-show-icons -p Aksi
+    mouse_left_click = close_current
+    mouse_middle_click = none
+    mouse_right_click = none
+    layer = overlay
+
+[urgency_low]
+    default_icon = /home/allkinn/.config/dunst/icons/glass/info.png
+    background = "#151C30F2"
+    foreground = "#9CA8C4"
+    highlight = "#9CA8C4"
+    frame_color = "#303B57"
+    timeout = 4
+
+[urgency_normal]
+    default_icon = /home/allkinn/.config/dunst/icons/glass/notification.png
+    background = "#151C30F2"
+    foreground = "#E8A0BF"
+    highlight = "#E8A0BF"
+    frame_color = "#E8A0BF"
+    timeout = 6
+    override_pause_level = 30
+
+[urgency_critical]
+    default_icon = /home/allkinn/.config/dunst/icons/glass/critical.png
+    background = "#151C30F2"
+    foreground = "#FFF0F4"
+    highlight = "#E8A0BF"
+    frame_color = "#E8A0BF"
+    timeout = 0
+    override_pause_level = 60
+
+# Pengingat Tracking tampil ringkas. Buka panel lewat Super+R.
+[tracking]
+    appname = "Tracking"
+    new_icon = /home/allkinn/.config/dunst/icons/glass/tracking.png
+    format = "<b>%s</b>\n<span foreground='#E4E9F5'>%b</span>"
+    timeout = 10
+
+[dashboard]
+    appname = "Dashboard"
+    new_icon = /home/allkinn/.config/dunst/icons/glass/dashboard.png
+    format = "<b>%s</b>\n<span foreground='#E4E9F5'>%b</span>"
+
+[capture]
+    summary = "Screenshot"
+    new_icon = /home/allkinn/.config/dunst/icons/glass/capture.png
+
+[power-hud-low]
+    appname = "Power HUD"
+    msg_urgency = normal
+    new_icon = /home/allkinn/.config/dunst/icons/glass/battery-low.png
+
+[power-hud-critical]
+    appname = "Power HUD"
+    msg_urgency = critical
+    new_icon = /home/allkinn/.config/dunst/icons/glass/battery-critical.png
+
+[battery-low]
+    appname = "Battery Monitor"
+    msg_urgency = normal
+    background = "#151C30F2"
+    foreground = "#F2E7CC"
+    highlight = "#EBC58A"
+    frame_color = "#EBC58A"
+    new_icon = /home/allkinn/.config/dunst/icons/glass/battery-low.png
+    format = "<span foreground='#EBC58A' size='small'>LOW BATTERY</span>\n<b><span foreground='#E4E9F5' size='large'>%s</span></b>\n<span foreground='#9CA8C4'>%b</span>"
+    timeout = 10
+    override_pause_level = 30
+
+[battery-critical]
+    appname = "Battery Monitor"
+    msg_urgency = critical
+    background = "#151C30F2"
+    foreground = "#FFF0F4"
+    highlight = "#E8A0BF"
+    frame_color = "#E8A0BF"
+    new_icon = /home/allkinn/.config/dunst/icons/glass/battery-critical.png
+    format = "<span foreground='#E8A0BF' size='small'>CRITICAL BATTERY</span>\n<b><span foreground='#E4E9F5' size='large'>%s</span></b>\n<span foreground='#9CA8C4'>%b</span>"
+    timeout = 0
+    override_pause_level = 60
+
+[experimental]
+    pause_on_mouse_over = true

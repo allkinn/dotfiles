@@ -1,0 +1,99 @@
+/* CyberBox — palet yang sama dengan bar Quickshell. */
+* {
+    bg:              #050b16;
+    panel:           #06141f;
+    card:            #0a1524;
+    edge:            #003b5c;
+    cyan:            #00d0ff;
+    glow:            #00e5ff;
+    text:            #f0f4f8;
+    secondary:       #9db0c4;
+    background-color: transparent;
+    text-color:       @text;
+    font:             "JetBrainsMono Nerd Font 12";
+}
+
+window {
+    location: center;
+    anchor: center;
+    background-color: @bg;
+    border: 1px;
+    border-color: @cyan;
+    border-radius: 0;
+}
+
+mainbox {
+    padding: 22px;
+    spacing: 14px;
+    children: [ inputbar, message, listview ];
+}
+
+inputbar {
+    children: [ prompt, entry, num-filtered-rows ];
+    padding: 12px 15px;
+    spacing: 14px;
+    background-color: @panel;
+    border: 1px;
+    border-color: @edge;
+}
+
+prompt {
+    text-color: @glow;
+    font: "JetBrainsMono Nerd Font Bold 12";
+    padding: 0 14px 0 0;
+    border: 0 1px 0 0;
+    border-color: @edge;
+}
+
+entry {
+    placeholder: "Cari aplikasi…";
+    placeholder-color: @secondary;
+    cursor-color: @glow;
+}
+
+num-filtered-rows {
+    text-color: @secondary;
+    font: "JetBrainsMono Nerd Font 10";
+    vertical-align: 0.5;
+}
+
+listview {
+    spacing: 8px;
+    scrollbar: false;
+}
+
+element {
+    children: [ element-icon, element-text ];
+    padding: 10px 12px;
+    spacing: 10px;
+    background-color: @card;
+    border: 1px;
+    border-color: #003b5c80;
+}
+
+element selected {
+    background-color: #092b3d;
+    border-color: @cyan;
+    text-color: @glow;
+}
+
+element-icon {
+    size: 26px;
+    vertical-align: 0.5;
+}
+
+element-text {
+    text-color: inherit;
+    vertical-align: 0.5;
+}
+
+message {
+    padding: 10px 12px;
+    background-color: @panel;
+    border: 0 0 0 2px;
+    border-color: @cyan;
+}
+
+textbox {
+    text-color: @secondary;
+}
