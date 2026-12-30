@@ -1,0 +1,16 @@
+-- Autostart necessary processes (like notifications daemons, status bars, etc.)
+-- Or execute your favorite apps at launch like this:
+
+hl.on("hyprland.start", function ()
+    -- hl.exec_cmd("nm-applet")
+    hl.exec_cmd("dunst")
+    hl.exec_cmd("quickshell -c bar")
+    hl.exec_cmd("quickshell -c sidebar")
+    hl.exec_cmd("systemctl --user start hyprpolkitagent")
+    hl.exec_cmd("awww-daemon")
+    hl.exec_cmd("hypridle")
+    hl.exec_cmd("quickshell -c tracker")
+    hl.exec_cmd("/home/allkinn/.local/bin/alarm-ku daemon")
+    hl.exec_cmd("~/.local/bin/media-idle-inhibit")
+    hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme prefer-dark")
+end)
